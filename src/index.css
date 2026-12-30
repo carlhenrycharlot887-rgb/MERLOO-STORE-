@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #100F13;
+  --color-graphite: #18171D;
+  --color-surface: #1F1D26;
+  --color-mauve: #B58ABD;
+  --color-mauve-hover: #C8A2CF;
+  --color-mauve-deep: #7B5383;
+  --color-ivory: #F6F4F8;
+  --color-ash: #A39CA9;
+  --color-ash-dim: #746D7B;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #100F13;
+    color: #F6F4F8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #100F13;
+    color: #F6F4F8;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Custom subtle scrollbars for horizontal category strips & drawers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

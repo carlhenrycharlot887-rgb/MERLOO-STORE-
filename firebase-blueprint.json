@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile record for a MERLOO STORE account without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 350000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII record for a customer (email, phone, delivery address).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "deliveryAddress": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "phone", "deliveryAddress", "city", "notes", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized administrator account record (CARL super_admin or MERLOO admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "invitedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "invitedBy", "createdAt"]
+    },
+    "AdminInvitation": {
+      "title": "AdminInvitation",
+      "description": "Invitation slot for MERLOO administrator without invented credentials.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "revoked"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "acceptedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "role", "status", "createdBy", "acceptedBy", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category in the MERLOO STORE catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "description", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product listing managed exclusively by CARL and MERLOO.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "currency": { "type": "string", "enum": ["HTG", "USD"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "primaryPhotoUrl": { "type": "string", "maxLength": 350000 },
+        "isFeatured": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "stock": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "sizes": { "type": "array", "description": "Up to 12 available sizes." },
+        "colors": { "type": "array", "description": "Up to 12 available colors." },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "categoryId", "categoryName", "price", "compareAtPrice", "currency", "description", "primaryPhotoUrl", "isFeatured", "isNewArrival", "isPopular", "isActive", "stock", "lowStockThreshold", "sizes", "colors", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ProductPhoto": {
+      "title": "ProductPhoto",
+      "description": "Dedicated product photo record supporting camera/gallery uploads.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "url": { "type": "string", "minLength": 1, "maxLength": 350000 },
+        "alt": { "type": "string", "maxLength": 200 },
+        "sortOrder": { "type": "integer" },
+        "isPrimary": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "url", "alt", "sortOrder", "isPrimary", "uploadedBy", "createdAt"]
+    },
+    "ProductVariation": {
+      "title": "ProductVariation",
+      "description": "Specific size/color variation SKU and stock level for a product.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "size": { "type": "string", "maxLength": 40 },
+        "color": { "type": "string", "maxLength": 40 },
+        "colorHex": { "type": "string", "maxLength": 16 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "priceOverride": { "type": "number" },
+        "stock": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "size", "color", "colorHex", "sku", "priceOverride", "stock", "updatedAt"]
+    },
+    "InventoryRecord": {
+      "title": "InventoryRecord",
+      "description": "Inventory tracking record linked to a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stock": { "type": "integer" },
+        "reserved": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "stock", "reserved", "lowStockThreshold", "updatedBy", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Saved customer favorite product.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productId", "createdAt"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Customer shopping cart summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemCount", "subtotal", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Line item inside a customer shopping cart.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "productPhotoUrl": { "type": "string", "maxLength": 350000 },
+        "unitPrice": { "type": "number" },
+        "currency": { "type": "string", "enum": ["HTG", "USD"] },
+        "quantity": { "type": "integer" },
+        "selectedSize": { "type": "string", "maxLength": 40 },
+        "selectedColor": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "productName", "productPhotoUrl", "unitPrice", "currency", "quantity", "selectedSize", "selectedColor", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with payment and fulfillment states.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerPhone": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "deliveryAddress": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "deliveryCity": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "deliveryNotes": { "type": "string", "maxLength": 400 },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "currency": { "type": "string", "enum": ["HTG", "USD"] },
+        "paymentMethod": { "type": "string", "enum": ["moncash", "natcash", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "submitted", "approved", "rejected", "cod_pending"] },
+        "orderStatus": { "type": "string", "enum": ["pending", "confirmed", "preparing", "shipped", "delivered", "cancelled"] },
+        "itemCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "customerEmail", "customerPhone", "deliveryAddress", "deliveryCity", "deliveryNotes", "subtotal", "deliveryFee", "total", "currency", "paymentMethod", "paymentStatus", "orderStatus", "itemCount", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Immutable line item inside a submitted order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "productPhotoUrl": { "type": "string", "maxLength": 350000 },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "selectedSize": { "type": "string", "maxLength": 40 },
+        "selectedColor": { "type": "string", "maxLength": 40 },
+        "lineTotal": { "type": "number" }
+      },
+      "required": ["id", "productId", "productName", "productPhotoUrl", "unitPrice", "quantity", "selectedSize", "selectedColor", "lineTotal"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment verification record for MonCash, NatCash, or Cash on Delivery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "method": { "type": "string", "enum": ["moncash", "natcash", "cod"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["HTG", "USD"] },
+        "transactionRef": { "type": "string", "maxLength": 120 },
+        "senderPhone": { "type": "string", "maxLength": 40 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "submitted", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 80 },
+        "reviewNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "orderNumber", "userId", "method", "amount", "currency", "transactionRef", "senderPhone", "senderName", "status", "reviewedBy", "reviewedByName", "reviewNote", "createdAt", "updatedAt"]
+    },
+    "DeliveryInfo": {
+      "title": "DeliveryInfo",
+      "description": "Delivery destination and fulfillment status linked to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "instructions": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "preparing", "shipped", "delivered", "cancelled"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "recipientName", "phone", "address", "city", "instructions", "status", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration including administrator-defined MonCash and NatCash instructions.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 350000 },
+        "currency": { "type": "string", "enum": ["HTG", "USD"] },
+        "deliveryFee": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "moncashNumber": { "type": "string", "maxLength": 40 },
+        "moncashAccountName": { "type": "string", "maxLength": 120 },
+        "moncashInstructions": { "type": "string", "maxLength": 500 },
+        "natcashNumber": { "type": "string", "maxLength": 40 },
+        "natcashAccountName": { "type": "string", "maxLength": 120 },
+        "natcashInstructions": { "type": "string", "maxLength": 500 },
+        "heroTitle": { "type": "string", "maxLength": 140 },
+        "heroSubtitle": { "type": "string", "maxLength": 280 },
+        "promoTitle": { "type": "string", "maxLength": 140 },
+        "promoSubtitle": { "type": "string", "maxLength": 280 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "logoUrl", "currency", "deliveryFee", "freeDeliveryThreshold", "moncashNumber", "moncashAccountName", "moncashInstructions", "natcashNumber", "natcashAccountName", "natcashInstructions", "heroTitle", "heroSubtitle", "promoTitle", "promoSubtitle", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserPublic" }, "description": "User public display profile." },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivate" }, "description": "Isolated customer PII record." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminRole" }, "description": "Authorized CARL and MERLOO admin roles." },
+    "/adminInvitations/{inviteId}": { "schema": { "$ref": "#/entities/AdminInvitation" }, "description": "Admin invitation records (e.g., MERLOO)." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Product categories." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Marketplace products." },
+    "/productPhotos/{photoId}": { "schema": { "$ref": "#/entities/ProductPhoto" }, "description": "Multi-photo records uploaded by admins." },
+    "/productVariations/{variationId}": { "schema": { "$ref": "#/entities/ProductVariation" }, "description": "Product size/color SKU variations." },
+    "/inventory/{productId}": { "schema": { "$ref": "#/entities/InventoryRecord" }, "description": "Inventory tracking per product." },
+    "/favorites/{favoriteId}": { "schema": { "$ref": "#/entities/Favorite" }, "description": "Customer favorites." },
+    "/carts/{userId}": { "schema": { "$ref": "#/entities/Cart" }, "description": "Customer cart headers." },
+    "/carts/{userId}/items/{itemId}": { "schema": { "$ref": "#/entities/CartItem" }, "description": "Customer cart items." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders." },
+    "/orders/{orderId}/items/{itemId}": { "schema": { "$ref": "#/entities/OrderItem" }, "description": "Order line items." },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/PaymentRecord" }, "description": "MonCash/NatCash/COD payment verification records." },
+    "/deliveries/{orderId}": { "schema": { "$ref": "#/entities/DeliveryInfo" }, "description": "Order delivery information." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/StoreSettings" }, "description": "Storefront & payment receiving settings." }
+  }
+}

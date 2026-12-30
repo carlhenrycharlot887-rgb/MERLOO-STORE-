@@ -1,0 +1,6 @@
+{
+  "name": "MERLOO STORE",
+  "description": "Boutique en ligne de luxe moderne inspirée des grandes places de marché, avec commandes sécurisées MonCash, NatCash et paiement à la livraison.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
